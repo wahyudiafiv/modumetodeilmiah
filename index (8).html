@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metode Ilmiah &amp; Variabel Penelitian – Kimia Kelas X</title>
+<style>
+:root{--r:#DC2626;--b:#2563EB;--g:#0D9488;--ink:#1B2430;--bg:#EDF0F3;--mut:#47525F;--ln:#C7CED6;--ok:#166534;--no:#991B1B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#1B2430;color:#fff;padding:10px 14px}
+header b{font-size:15px}
+.bar{height:8px;background:#3B4757;border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#F59E0B;transition:width .3s}
+#ab{margin:10px 12px 0;padding:10px 12px;background:#fff;border:1px solid var(--ln);border-radius:10px}
+#ab audio{display:block;width:100%;margin-top:6px}
+#ae{display:none;color:var(--no);margin-top:4px}
+main{padding:12px;max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:.2em 0 .5em}
+h2{font-size:22px}h3{font-size:18px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:14px;margin:0 0 14px}
+button,select{font:inherit;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.o,.st,.chip,.rb,.th{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--ln);border-radius:10px;padding:10px 12px;margin:6px 0}
+.o.sel,.chip.sel,.st.sel{border-color:var(--ink);background:#E6EAEF}
+.o.ok{border-color:#16A34A;background:#DCFCE7}.o.bad{border-color:#DC2626;background:#FEE2E2}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:#DCFCE7;color:var(--ok)}.fb.no{display:block;background:#FEE2E2;color:var(--no)}
+.nav{display:flex;gap:10px;margin:6px 0 30px}
+.nav button{flex:1;border:0;border-radius:10px;background:#1B2430;color:#fff;font-weight:700;padding:10px}
+.nav button:disabled{opacity:.35}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.steps .st{text-align:center;font-weight:600}
+.v{border-left:8px solid;padding:10px 12px;margin:8px 0;background:#fff;border-radius:8px}
+.v.bebas{border-color:var(--r)}.v.terikat{border-color:var(--b)}.v.kontrol{border-color:var(--g)}
+.tag{display:inline-block;color:#fff;font-weight:800;padding:2px 10px;border-radius:99px;font-size:15px}
+.tag.bebas{background:var(--r)}.tag.terikat{background:var(--b)}.tag.kontrol{background:var(--g)}
+.rb{font-weight:700;border-width:3px}
+.rb.bebas{border-color:var(--r)}.rb.terikat{border-color:var(--b)}.rb.kontrol{border-color:var(--g)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rg .rb{text-align:center;padding:8px 4px;font-size:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:300px}
+th,td{border:1px solid var(--ln);padding:4px;text-align:center}
+.th{border-width:2px;text-align:center;font-size:14px;font-weight:700;margin:0;padding:6px 4px}
+.th.sel{background:#E6EAEF;border-color:var(--ink)}
+.c-bebas{background:#FEE2E2}.c-terikat{background:#DBEAFE}.c-kontrol{background:#CCFBF1}
+.hint{color:var(--mut);font-size:14px}
+select{width:100%;border:2px solid var(--ln);border-radius:10px;padding:8px;background:#fff;margin:4px 0}
+svg{width:100%;height:auto;display:block}
+.tog{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tog button{border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:700}
+.tog button.on{background:var(--ink);color:#fff}
+.box{background:#FFF7E0;border:2px dashed #D97706;border-radius:10px;padding:10px 12px;margin:10px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><b id="pt"></b><div class="bar"><i id="pb"></i></div></header>
+<div id="ab"></div>
+<main id="m"></main>
+<script>
+const $=s=>document.querySelector(s);
+let n=1;const R={},T={};
+const CL={bebas:['Variabel Bebas','var(--r)'],terikat:['Variabel Terikat','var(--b)'],kontrol:['Variabel Kontrol','var(--g)']};
+const tag=k=>`<span class="tag ${k}">${CL[k][0]}</span>`;
+function fb(el,ok,t){el.className='fb '+(ok?'ok':'no');el.innerHTML=(ok?'✔ Benar. ':'✘ Belum tepat. ')+t}
+/* pilihan ganda generik */
+function mc(id,q,opts,ci,ex,lock,cb){R[id]={ci,ex,lock,cb,done:0};
+return `<div id="${id}"><p><b>${q}</b></p>${opts.map((o,i)=>`<button class="o" onclick="ans('${id}',${i})">${o}</button>`).join('')}<div class="fb" role="status" aria-live="polite"></div></div>`}
+function ans(id,i){const r=R[id];if(r.done)return;const b=[...document.querySelectorAll('#'+id+' .o')];
+b.forEach(x=>x.classList.remove('bad'));const ok=i==r.ci;b[i].classList.add(ok?'ok':'bad');
+fb($('#'+id+' .fb'),ok,r.ex[i]);if(ok||r.lock){r.done=1;b[r.ci].classList.add('ok');b.forEach(x=>x.disabled=true)}
+if((ok||r.lock)&&r.cb)r.cb(ok)}
+/* tabel interaktif */
+function tbl(id,head,rows,roles){T[id]={roles,head};
+return `<div class="tw"><table id="${id}"><thead><tr>${head.map((h,i)=>i?`<th><button class="th" onclick="tcol('${id}',${i})">${h}</button></th>`:`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-c="${i}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">Ketuk judul kolom, lalu tentukan perannya.</p><div id="${id}-p"></div>`}
+function tcol(id,i){T[id].s=i;document.querySelectorAll('#'+id+' .th').forEach((b,j)=>b.classList.toggle('sel',j+1==i));
+$('#'+id+'-p').innerHTML=`<p><b>Kolom “${T[id].head[i]}” berperan sebagai:</b></p><div class="rg">${Object.keys(CL).map(k=>`<button class="rb ${k}" onclick="trole('${id}','${k}')">${CL[k][0].replace('Variabel ','')}</button>`).join('')}</div><div class="fb" role="status" aria-live="polite"></div>`}
+function trole(id,k){const t=T[id],i=t.s,ok=t.roles[i-1]==k,f=$('#'+id+'-p .fb');
+const why={bebas:'Angkanya sengaja diubah secara teratur oleh peneliti.',kontrol:'Angkanya sama terus di setiap baris, sengaja dijaga tetap.',terikat:'Ini hasil yang diukur, berubah mengikuti variabel bebas.'};
+if(ok){fb(f,1,why[k]);document.querySelectorAll(`#${id} [data-c="${i}"], #${id} thead th:nth-child(${i+1})`).forEach(e=>e.classList.add('c-'+k))}
+else fb(f,0,'Cek polanya: teratur berubah → bebas; sama terus → kontrol; hasil ukur → terikat.')}
+/* ilustrasi paku */
+const nail=(x,y,f,rust)=>`<g transform="translate(${x},${y})"><rect x="0" y="0" width="64" height="7" rx="3" fill="${f}"/><circle cx="3" cy="3.5" r="6" fill="${f}"/>${rust?'<circle cx="20" cy="3" r="4" fill="#7C2D12"/><circle cx="38" cy="4" r="5" fill="#9A3412"/><circle cx="54" cy="3" r="3" fill="#7C2D12"/><circle cx="8" cy="2" r="3" fill="#9A3412"/>':'<rect x="8" y="1" width="46" height="1.6" fill="#fff" opacity=".7"/>'}</g>`;
+function sim(m){const fair=m=='adil',bf=fair?'#9AA5B1':'#5B6B82';
+const cont=(x,w,lab,sub,nl,rust)=>`<rect x="${x}" y="40" width="140" height="100" rx="8" fill="#F8FAFC" stroke="#1B2430" stroke-width="3"/>${w?`<rect x="${x+2}" y="75" width="136" height="63" fill="#60A5FA" opacity=".55"/>`:''}${nail(x+38,100,nl,rust)}<text x="${x+70}" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1B2430">${lab}</text><text x="${x+70}" y="158" text-anchor="middle" font-size="11" fill="#1B2430">${sub[0]}</text><text x="${x+70}" y="172" text-anchor="middle" font-size="11" fill="#1B2430">${sub[1]}</text>`;
+return `<svg viewBox="0 0 360 190" role="img" aria-label="Dua wadah paku setelah 7 hari">${cont(15,1,'Wadah A',['paku besi 5 cm, 25 °C','terendam air'],'#9AA5B1',1)}${cont(205,0,'Wadah B',fair?['paku besi 5 cm, 25 °C','kering']:['paku baja, 60 °C','kering'],bf,0)}${fair?'<text x="180" y="100" text-anchor="middle" font-size="22" fill="#1B2430">vs</text>':'<path d="M150 55 L210 125 M210 55 L150 125" stroke="#DC2626" stroke-width="9" stroke-linecap="round"/>'}</svg>`}
+function setSim(m){document.querySelectorAll('.tog button').forEach((b,i)=>b.classList.toggle('on',(i==0)==(m=='adil')));$('#sv').innerHTML=sim(m);
+$('#st').innerHTML=m=='adil'?`<div class="v kontrol"><b>✔ Eksperimen adil.</b> Hanya <b>air</b> yang berbeda; jenis paku, ukuran, dan suhu sama. Karat jelas muncul di A dan tidak di B, jadi kesimpulan <b>valid</b>: air memengaruhi perkaratan besi.</div>`:`<div class="v bebas"><b>✘ Eksperimen cacat (kontrol dilanggar).</b> Ada <b>tiga</b> faktor berbeda: air, jenis logam (besi vs baja), dan suhu. Bila B tidak berkarat, penyebabnya bisa kering, bajanya, atau suhunya. Kesimpulan menjadi <b>sesat</b>. Aturannya: ubah <b>satu</b> faktor saja.</div>`}
+/* tahap */
+const STP=[['Observasi','Di teras lembap kamu menemukan paku berkarat, tetapi paku di kotak kering tetap mengilap. Inilah rasa penasaran awal.'],['Rumusan Masalah','Ubah rasa penasaran menjadi pertanyaan yang bisa diuji: “Apakah kehadiran air memengaruhi banyaknya karat pada paku besi?”'],['Hipotesis','Jawaban sementara: “Jika paku besi terkena air, maka karat yang terbentuk lebih banyak daripada paku yang kering.”'],['Eksperimen Terkontrol','Siapkan dua wadah berisi paku besi 5 cm pada 25 °C. Bedakan hanya air (A berair, B kering), amati 7 hari.'],['Analisis Data','Bandingkan hasil ukur: massa karat di wadah A dengan wadah B. Cari pola, bukan sekadar kesan.'],['Kesimpulan','Jika karat hanya muncul di wadah berair, hipotesis didukung: air berperan dalam perkaratan besi.']];
+const hy={c:null,e:null};
+const HC=['paku direndam air (lembap) selama 7 hari','paku sudah terlihat tua','cuaca sedang buruk'],HE=['massa karat lebih banyak daripada paku kering','paku akan berubah','paku jadi tidak enak dipandang'];
+function hyp(){const t=$('#hs');t.innerHTML=`Jika <b>${hy.c==null?'[penyebab]':HC[hy.c]}</b>, maka <b>${hy.e==null?'[akibat yang terukur]':HE[hy.e]}</b>.`;
+document.querySelectorAll('.hc').forEach((b,i)=>b.classList.toggle('sel',i==hy.c));document.querySelectorAll('.he').forEach((b,i)=>b.classList.toggle('sel',i==hy.e))}
+function chk(){const f=$('#hf');if(hy.c==null||hy.e==null)return fb(f,0,'Pilih satu penyebab dan satu akibat dulu.');
+if(hy.c==0&&hy.e==0)return fb(f,1,'Penyebabnya bisa diatur (air) dan akibatnya bisa diukur (massa karat). Hipotesis ini dapat diuji.');
+let m=[];if(hy.c==1)m.push('“Terlihat tua” adalah opini, tidak bisa diatur atau diuji.');if(hy.c==2)m.push('“Cuaca buruk” terlalu umum, tidak jelas faktor mana yang diuji.');
+if(hy.e==1)m.push('“Berubah” terlalu umum, tidak menyebut apa yang diukur.');if(hy.e==2)m.push('“Tidak enak dipandang” adalah opini, bukan data terukur.');fb(f,0,m.join(' '))}
+const FA=[['Kehadiran air / kelembapan','bebas'],['Banyaknya karat yang terbentuk','terikat'],['Jenis paku besi','kontrol'],['Ukuran paku','kontrol'],['Suhu ruangan','kontrol'],['Lama pengamatan','kontrol']];
+function cls(i,k){const f=$('#fa'+i),ok=FA[i][1]==k;fb(f,ok,ok?`${FA[i][0]} adalah ${CL[k][0].toLowerCase()}.`:`Pikirkan: apakah ini diubah, diukur, atau dijaga tetap?`);if(ok)f.style.borderLeft='8px solid '+CL[k][1]}
+function ttl(){const a=$('#sb').value,b=$('#sd').value,f=$('#tf'),o=$('#to');if(a==''||b==''){o.textContent='Pengaruh [Variabel Bebas] terhadap [Variabel Terikat]';return}
+o.textContent=`Pengaruh ${FA[a][0].toLowerCase()} terhadap ${FA[b][0].toLowerCase()}`;
+if(a==0&&b==1)fb(f,1,'Judul tepat: bebas di depan, terikat di belakang.');else if(a==1&&b==0)fb(f,0,'Terbalik. Yang diubah (bebas) ditulis lebih dulu, yang diukur (terikat) menyusul.');else fb(f,0,'Pilih faktor yang diubah di kotak pertama dan yang diukur di kotak kedua.')}
+let sc=0,qi=0;
+const QS=[
+['Siswa menguji pengaruh suhu air terhadap lama larutnya gula. Gula 5 g, air 100 mL, suhu 20, 40, 60 °C. Mana <b>variabel bebas</b>?',['Suhu air','Lama gula larut','Massa gula','Volume air'],0,['Suhu sengaja diubah-ubah, jadi bebas.','Lama larut adalah hasil yang diukur (terikat).','Massa gula dijaga 5 g (kontrol).','Volume air dijaga 100 mL (kontrol).']],
+['Pita Mg 2 cm dimasukkan ke HCl 0,5 M; 1,0 M; 2,0 M, lalu volume gas H₂ setelah 1 menit diukur. Mana <b>variabel terikat</b>?',['Konsentrasi HCl','Panjang pita Mg','Volume gas H₂','Waktu 1 menit'],2,['Konsentrasi HCl diubah (bebas).','Panjang pita dijaga 2 cm (kontrol).','Volume gas adalah hasil ukur, berubah mengikuti konsentrasi.','Waktu 1 menit dijaga sama (kontrol).']],
+['Tabel: suhu (°C) 20, 30, 40, 50 dan waktu gula larut (s) 80, 55, 35, 20. Pola yang benar?',['Makin tinggi suhu, makin singkat waktu larut','Makin tinggi suhu, makin lama larut','Suhu tidak berpengaruh','Waktu larut tetap'],0,['Suhu naik teratur, waktu turun: pola hubungan jelas.','Angka waktu justru mengecil.','Waktu berubah, jadi ada pengaruh.','Waktu berubah dari 80 ke 20 s.']],
+['Tabel: konsentrasi HCl 0,5; 1,0; 1,5 M · suhu 25; 25; 25 °C · volume H₂ 10; 20; 30 mL. Kolom mana <b>variabel kontrol</b>?',['Konsentrasi HCl','Suhu','Volume H₂','Tidak ada'],1,['Angkanya berubah teratur (bebas).','Angkanya sama terus: kontrol.','Ini hasil ukur (terikat).','Ada, yaitu kolom yang angkanya sama.']],
+['Audit: pengaruh bentuk CaCO₃ terhadap laju reaksi. Tabung A: serbuk 2 g + HCl 1 M. Tabung B: butiran 5 g + HCl 2 M. Apa cacatnya?',['Memakai dua tabung','Massa dan konsentrasi HCl ikut berbeda','Memakai HCl','Tidak ada cacat'],1,['Dua tabung justru perlu untuk perbandingan.','Selain bentuk, massa dan konsentrasi ikut berbeda sehingga hasil tak bisa dikaitkan ke bentuk saja.','HCl boleh dipakai, asal sama.','Ada: lebih dari satu faktor berbeda.']],
+['Perbaikan desain untuk soal 5 agar valid?',['Ubah semua faktor sekaligus','Tabung A serbuk 2 g + HCl 1 M; tabung B butiran 2 g + HCl 1 M','Pakai satu tabung saja','Tabung B pakai HCl 3 M'],1,['Itu justru membuat kesimpulan sesat.','Hanya bentuk yang beda; massa dan konsentrasi dikontrol.','Tanpa pembanding tak ada yang dibandingkan.','Konsentrasi jadi berbeda lagi.']]];
+function quiz(){const q=QS[qi],last=qi==5;
+$('#qz').innerHTML=`<p class="hint">Soal ${qi+1} dari 6 · ${qi<2?'identifikasi variabel':qi<4?'membaca tabel':'audit desain'}</p>`+mc('q'+qi,q[0],q[1],q[2],q[3],1,ok=>{if(ok)sc++;$('#qn').innerHTML=`<button class="o" onclick="${last?'fin()':'qi++;quiz()'}"><b>${last?'Lihat skor akhir':'Soal berikutnya'}</b></button>`})+'<div id="qn"></div>'}
+function fin(){const p=sc>=5?'Kamu siap membaca eksperimen kimia seperti ilmuwan!':sc>=3?'Bagus! Ulangi Tahap 3 dan 4 untuk menguatkan.':'Ayo ulangi Tahap 3–5 pelan-pelan, lalu coba lagi.';$('#qz').innerHTML=`<div class="v kontrol"><h3>Skor akhir: ${sc} dari 6</h3>${p}</div><button class="o" onclick="sc=0;qi=0;quiz()">Ulangi misi</button>`}
+const P={
+1(){return `<h2>Tahap 1 · Dari paku berkarat ke investigasi</h2><div class="card"><svg viewBox="0 0 360 170" role="img" aria-label="Paku berkarat di teras hujan dan paku mengilap di kotak kering"><rect width="360" height="170" fill="#fff"/><rect x="0" y="0" width="180" height="170" fill="#CBD5E1"/><path d="M50 40 a22 16 0 0 1 40-6 a18 14 0 0 1 36 4 a16 12 0 0 1-6 18 h-66 a14 12 0 0 1-4-16z" fill="#64748B"/><g stroke="#2563EB" stroke-width="2" stroke-linecap="round"><path d="M60 70l-4 12M80 70l-4 12M100 70l-4 12M120 70l-4 12M70 90l-4 12M90 90l-4 12M110 90l-4 12"/></g><rect x="0" y="130" width="180" height="40" fill="#92643A"/><ellipse cx="90" cy="138" rx="60" ry="4" fill="#60A5FA" opacity=".6"/>${nail(55,120,'#B45309',1)}<text x="90" y="162" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">Teras lembap: berkarat</text><rect x="190" y="70" width="160" height="80" rx="6" fill="#F8FAFC" stroke="#1B2430" stroke-width="3"/>${nail(238,106,'#9AA5B1',0)}<circle cx="320" cy="40" r="14" fill="#FBBF24"/><text x="270" y="140" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">Kotak kering: mengilap</text></svg><p>Kenapa dua paku yang sama bisa berbeda nasib? Metode ilmiah bukan daftar hafalan, melainkan <b>6 langkah investigasi</b> untuk menjawab rasa penasaran seperti ini. Ketuk tiap langkah untuk melihat penerapannya pada kasus paku.</p><div class="steps">${STP.map((s,i)=>`<button class="st" onclick="stp(${i})">${i+1}. ${s[0]}</button>`).join('')}</div><div class="v" id="sp"><i>Ketuk salah satu langkah di atas.</i></div></div>`},
+2(){return `<h2>Tahap 2 · Rumusan masalah &amp; hipotesis paku</h2><div class="card"><h3>Latihan A: pilih rumusan masalah yang paling tajam</h3>`+mc('p1','Mana yang paling baik untuk kasus paku?',['Mengapa paku itu jelek?','Apakah kehadiran air memengaruhi banyaknya karat yang terbentuk pada paku besi dalam 7 hari?','Bagaimana membuat semua logam di dunia tidak berkarat?'],1,['Terlalu subjektif: “jelek” tidak bisa diukur.','Tepat: ada faktor yang diubah (air), hasil yang diukur (karat), dan waktu yang jelas.','Terlalu luas, tidak bisa diuji dengan satu eksperimen.'])+`</div><div class="card"><h3>Latihan B: susun hipotesis “Jika … maka …”</h3><p><b>Jika…</b></p>${HC.map((c,i)=>`<button class="chip hc" onclick="hy.c=${i};hyp()">${c}</button>`).join('')}<p><b>maka…</b></p>${HE.map((c,i)=>`<button class="chip he" onclick="hy.e=${i};hyp()">${c}</button>`).join('')}<div class="box" id="hs"></div><button class="o" onclick="chk()"><b>Periksa hipotesisku</b></button><div class="fb" id="hf" role="status" aria-live="polite"></div></div>`},
+3(){return `<h2>Tahap 3 · Membedah 3 variabel pada eksperimen paku</h2><div class="card"><div class="v bebas">${tag('bebas')}<br>Yang <b>sengaja diubah</b>: kehadiran air / kelembapan.</div><div class="v terikat">${tag('terikat')}<br>Yang <b>diukur</b> sebagai hasil: banyaknya karat yang terbentuk.</div><div class="v kontrol">${tag('kontrol')}<br>Yang <b>dijaga sama</b>: jenis paku besi, ukuran paku, suhu ruangan, lama pengamatan.</div></div><div class="card"><h3>Klasifikasikan faktor</h3><p class="hint">Tentukan peran tiap faktor.</p>${FA.map((f,i)=>`<div><p style="margin:10px 0 2px"><b>${f[0]}</b></p><div class="rg">${Object.keys(CL).map(k=>`<button class="rb ${k}" onclick="cls(${i},'${k}')">${CL[k][0].replace('Variabel ','')}</button>`).join('')}</div><div class="fb" id="fa${i}" role="status" aria-live="polite"></div></div>`).join('')}</div><div class="card"><h3>Pembentuk judul penelitian</h3><label>Variabel bebas<select id="sb" onchange="ttl()"><option value="">Pilih…</option>${FA.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('')}</select></label><label>Variabel terikat<select id="sd" onchange="ttl()"><option value="">Pilih…</option>${FA.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('')}</select></label><div class="box"><b id="to">Pengaruh [Variabel Bebas] terhadap [Variabel Terikat]</b></div><div class="fb" id="tf" role="status" aria-live="polite"></div></div>`},
+4(){return `<h2>Tahap 4 · Simulasi: eksperimen adil vs cacat</h2><div class="card"><p>Hasil setelah <b>7 hari</b>. Ganti skenario dan bandingkan.</p><div class="tog"><button onclick="setSim('adil')">Skenario Adil</button><button onclick="setSim('cacat')">Skenario Cacat (Kontrol Dilanggar)</button></div><div id="sv"></div><div id="st"></div></div>`},
+5(){const hd=['Percobaan ke-','Volume air (mL)','Suhu (°C)','Panjang paku (cm)','Massa karat (mg)'],hr=[[1,10,25,5,4],[2,20,25,5,9],[3,30,25,5,13],[4,40,25,5,18],[5,50,25,5,22]];
+const h2=['Percobaan','Konsentrasi HCl (M)','Panjang pita Mg (cm)','Suhu (°C)','Volume gas H₂ (mL)'],r2=[[1,0.5,2,25,12],[2,1.0,2,25,25],[3,1.5,2,25,36],[4,2.0,2,25,49],[5,2.5,2,25,60]];
+return `<h2>Tahap 5 · Jembatan ke tabel data &amp; kimia</h2><div class="card"><div class="box"><b>Trik 3 pola angka</b><br>Angka berubah <b>teratur</b> → ${tag('bebas')}<br>Angka <b>sama terus</b> → ${tag('kontrol')}<br><b>Hasil ukur</b> yang mengikuti → ${tag('terikat')}</div><h3>Bagian A: karat paku pada 5 wadah dengan volume air berbeda (diamati 7 hari)</h3>${tbl('ta',hd,hr,['bebas','kontrol','kontrol','terikat'])}</div><div class="card"><h3>Bagian B: reaksi Mg + HCl → gas H₂</h3><p>Reaksinya: Mg + 2HCl → MgCl₂ + H₂. Pakai trik yang <b>persis sama</b>.</p>${tbl('tb',h2,r2,['bebas','kontrol','kontrol','terikat'])}</div>`},
+6(){sc=0;qi=0;return `<h2>Tahap 6 · Misi audit eksperimen</h2><div class="card" id="qz"></div>`}};
+function stp(i){document.querySelectorAll('.st').forEach((b,j)=>b.classList.toggle('sel',i==j));$('#sp').innerHTML=`<b>${i+1}. ${STP[i][0]}</b><br>${STP[i][1]}`}
+function go(d){n=Math.min(6,Math.max(1,n+d));draw()}
+function draw(){const a=$('#ap');if(a){a.pause();a.removeAttribute('src')}
+$('#pt').textContent=`Tahap ${n} dari 6`;$('#pb').style.width=(n/6*100)+'%';
+$('#ab').innerHTML=`<b>🎧 Dengarkan Penjelasan Pak Guru (Tahap ${n})</b><audio id="ap" controls preload="none" src="tahap${n}.mp4">Peramban Anda tidak mendukung audio.</audio><small id="ae">File tahap${n}.mp4 belum ditemukan. Letakkan di folder yang sama dengan index.html.</small>`;
+$('#ap').addEventListener('error',()=>{$('#ae').style.display='block'});
+$('#m').innerHTML=P[n]()+`<div class="nav"><button onclick="go(-1)" ${n==1?'disabled':''}>◀ Sebelumnya</button><button onclick="go(1)" ${n==6?'disabled':''}>Lanjut ▶</button></div>`;
+hy.c=hy.e=null;if(n==2)hyp();if(n==4)setSim('adil');if(n==6)quiz();window.scrollTo(0,0)}
+draw();
+</script></body></html>
